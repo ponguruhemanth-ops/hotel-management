@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hotel Management System</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+    margin: 0;
+    padding: 0;
+}
+
+header {
+    background: #2c3e50;
+    color: white;
+    padding: 15px;
+    text-align: center;
+}
+
+.container {
+    width: 80%;
+    margin: 20px auto;
+    background: white;
+    padding: 20px;
+    border-radius: 5px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.2);
+}
+
+input, select {
+    width: 100%;
+    padding: 8px;
+    margin: 5px 0 15px 0;
+}
+
+button {
+    background: #27ae60;
+    color: white;
+    padding: 10px;
+    border: none;
+    width: 100%;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+button:hover {
+    background: #219150;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+table, th, td {
+    border: 1px solid #ddd;
+}
+
+th, td {
+    padding: 10px;
+    text-align: center;
+}
+
+th {
+    background: #2c3e50;
+    color: white;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Hotel Management System</h1>
+</header>
+
+<div class="container">
+
+    <h2>Room Booking Form</h2>
+
+    <label>Customer Name</label>
+    <input type="text" id="name" placeholder="Enter customer name">
+
+    <label>Email</label>
+    <input type="email" id="email" placeholder="Enter email">
+
+    <label>Check-in Date</label>
+    <input type="date" id="checkin">
+
+    <label>Check-out Date</label>
+    <input type="date" id="checkout">
+
+    <label>Room Type</label>
+    <select id="roomType">
+        <option value="1000">Standard - $1000/night</option>
+        <option value="2000">Deluxe - $2000/night</option>
+        <option value="3000">Suite - $3000/night</option>
+    </select>
+
+    <button onclick="bookRoom()">Book Room</button>
+
+    <h2>Booking Records</h2>
+
+    <table id="bookingTable">
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Room Type</th>
+            <th>Days</th>
+            <th>Total Cost</th>
+        </tr>
+    </table>
+
+</div>
+
+<script>
+function bookRoom() {
+    let name = document.getElementById("name").value;
+    let email = document.getElementById("email").value;
+    let checkin = new Date(document.getElementById("checkin").value);
+    let checkout = new Date(document.getElementById("checkout").value);
+    let roomPrice = parseInt(document.getElementById("roomType").value);
+    let roomText = document.getElementById("roomType").options[document.getElementById("roomType").selectedIndex].text;
+
+    if(name === "" || email === "") {
+        alert("Please fill all fields");
+        return;
+    }
+
+    let days = (checkout - checkin) / (1000 * 60 * 60 * 24);
+
+    if(days <= 0) {
+        alert("Invalid dates selected");
+        return;
+    }
+
+    let totalCost = days * roomPrice;
+
+    let table = document.getElementById("bookingTable");
+    let row = table.insertRow();
+
+    row.insertCell(0).innerHTML = name;
+    row.insertCell(1).innerHTML = email;
+    row.insertCell(2).innerHTML = roomText;
+    row.insertCell(3).innerHTML = days;
+    row.insertCell(4).innerHTML = "$" + totalCost;
+
+    alert("Room booked successfully!");
+}
+</script>
+
+</body>
+</html>
